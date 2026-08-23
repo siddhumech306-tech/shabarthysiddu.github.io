@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="description" content="Shabarthy Siddu — dual-track portfolio for Social Media Marketing and Mechanical Engineering." />
+  <title>Shabarthy Siddu — Dual Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#050505; --panel:#0d0d0f; --panel2:#121214; --white:#f7f7f5;
+      --muted:#a5a5aa; --red:#e50914; --red2:#ff3340; --gold:#d7ad5b;
+      --line:rgba(255,255,255,.11); --shadow:0 30px 100px rgba(0,0,0,.55);
+      --radius:28px;
+      /* Mechanical-track palette: brushed steel + blueprint cyan + hot copper */
+      --steel:#1b232f; --steel2:#242f3d; --blueprint:#4f8fd1; --copper:#e08a3c; --copper2:#ffb066;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 80% 0%,rgba(229,9,20,.12),transparent 32%),var(--bg);color:var(--white);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .noise{position:fixed;inset:0;pointer-events:none;opacity:.045;z-index:50;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+    #particles{position:fixed;inset:0;z-index:-1;opacity:.75}
+    .topbar{position:fixed;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(5,5,5,.68);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:40}
+    .brand{font-family:"Space Grotesk";font-weight:800;letter-spacing:-.04em}.brand span{color:var(--red)}
+    .mode-pill{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#0b0b0c}
+    .mode-pill button{border:0;background:transparent;color:#aaa;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px}
+    .mode-pill button.active{background:#fff;color:#080808}
+    .mode-pill button.social.active{background:var(--red);color:#fff}
+    main{min-height:100vh}
+    .landing{min-height:100vh;display:grid;place-items:center;padding:120px 5vw 60px;position:relative}
+    .landing-inner{width:min(1250px,100%);text-align:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);color:#c7c7ca;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .eyebrow i{width:7px;height:7px;background:var(--red);border-radius:50%;box-shadow:0 0 18px var(--red)}
+    h1{font-family:"Space Grotesk";font-size:clamp(48px,9vw,116px);line-height:.9;letter-spacing:-.07em;margin:24px 0 22px}
+    h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px #777}
+    .lead{max-width:720px;margin:auto;color:#aaa;line-height:1.7;font-size:16px}
+    .choice-grid{margin:56px auto 0;display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:980px}
+    .choice{position:relative;min-height:360px;border:1px solid var(--line);border-radius:32px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));box-shadow:var(--shadow);cursor:pointer;transform-style:preserve-3d;transition:transform .45s, border-color .45s}
+    .choice:hover{transform:translateY(-10px) rotateX(2deg) rotateY(-2deg);border-color:rgba(255,255,255,.28)}
+    .choice:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,rgba(229,9,20,.26),transparent 45%);transform:translate(35%,25%);pointer-events:none}
+    .choice.mech:before{background:radial-gradient(circle,rgba(224,138,60,.22),transparent 45%)}
+    .choice-content{position:absolute;inset:0;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left}
+    .choice-icon{position:absolute;top:26px;right:28px;width:62px;height:62px;border:1px solid var(--line);border-radius:20px;display:grid;place-items:center;font-size:28px;background:rgba(0,0,0,.25);backdrop-filter:blur(12px)}
+    .choice small{color:#999;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .choice h2{font-family:"Space Grotesk";font-size:clamp(30px,4vw,48px);letter-spacing:-.05em;margin:10px 0}
+    .choice p{color:#aaa;max-width:520px;line-height:1.6}
+    .choice .go{margin-top:22px;font-weight:800;color:#fff}.choice .go span{color:var(--red);margin-left:6px}
+    .mech .go span{color:var(--copper)}
+    .scroll-note{margin-top:34px;color:#666;font-size:12px}
+    .portfolio{display:none;min-height:100vh}
+    .portfolio.active{display:block;animation:pageIn .7s cubic-bezier(.2,.8,.2,1)}
+    @keyframes pageIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+    .hero{min-height:100vh;padding:120px 5vw 70px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:6vw;position:relative}
+    .hero-copy{position:relative;z-index:2}.hero h2{font-family:"Space Grotesk";font-size:clamp(54px,7vw,100px);line-height:.9;letter-spacing:-.07em;margin:20px 0}
+    .hero h2 .accent{color:var(--red)}.mechanical .hero h2 .accent{color:var(--copper)}
+    .hero p{color:#aaa;line-height:1.8;max-width:650px;font-size:16px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 17px;border-radius:14px;border:1px solid var(--line);font-weight:800;font-size:13px;background:#fff;color:#080808;cursor:pointer;transition:.25s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(255,255,255,.08)}
+    .btn.ghost{background:rgba(255,255,255,.03);color:#fff}.btn.red{background:var(--red);color:#fff;border-color:var(--red)}.mechanical .btn.red{background:var(--copper);border-color:var(--copper);color:#111}
+    .hero-visual{min-height:610px;position:relative;display:grid;place-items:center}
+    .orb{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 45% 38%,rgba(229,9,20,.42),rgba(229,9,20,.04) 44%,transparent 70%);filter:blur(2px);animation:pulse 5s ease-in-out infinite}
+    .mechanical .orb{background:radial-gradient(circle at 45% 38%,rgba(224,138,60,.38),rgba(224,138,60,.04) 44%,transparent 70%)}
+    @keyframes pulse{50%{transform:scale(1.06);opacity:.8}}
+    .portrait{position:relative;z-index:3;max-height:610px;max-width:100%;object-fit:contain;filter:drop-shadow(0 35px 40px rgba(0,0,0,.65))}
+    .creative-portrait{border-radius:28px;width:min(100%,650px);height:510px;object-fit:cover;box-shadow:var(--shadow);border:1px solid var(--line)}
+    .creative-frame{position:relative;z-index:3;width:min(100%,650px);transform:rotate(2deg);transition:transform .5s}.creative-frame:hover{transform:rotate(0) translateY(-5px)}
+    .creative-frame:after{content:"SOCIAL / CREATIVE";position:absolute;left:20px;bottom:20px;padding:9px 12px;border-radius:999px;background:rgba(0,0,0,.68);border:1px solid rgba(255,255,255,.15);font-size:10px;font-weight:900;letter-spacing:.12em}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:35px;max-width:650px}
+    .stat{padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}
+    .stat b{display:block;font-size:23px}.stat span{font-size:11px;color:#888}
+    .section{padding:100px 5vw;max-width:1400px;margin:auto}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}
+    .section-head small{color:#777;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.section-head h3{font-family:"Space Grotesk";font-size:clamp(34px,5vw,62px);letter-spacing:-.06em}
+    .section-head p{color:#888;max-width:440px;line-height:1.7}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{padding:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));min-height:210px;transition:.35s;position:relative;overflow:hidden}
+    .card:hover{transform:translateY(-7px);border-color:rgba(255,255,255,.23)}
+    .card .num{font-size:11px;color:#666;font-weight:900;letter-spacing:.1em}.card h4{font-family:"Space Grotesk";font-size:24px;margin:30px 0 10px}.card p{color:#999;line-height:1.65;font-size:14px}
+    .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.tag{font-size:11px;padding:7px 9px;border:1px solid var(--line);border-radius:999px;color:#bbb;background:rgba(0,0,0,.2)}
+    .tool-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .tool{padding:20px 12px;text-align:center;border:1px solid var(--line);border-radius:22px;background:#0b0b0c;transition:.3s}.tool:hover{transform:translateY(-6px) rotateX(5deg);border-color:rgba(255,255,255,.25)}
+    .tool-logo{width:56px;height:56px;margin:0 auto 12px;border-radius:17px;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:900;font-size:18px;background:linear-gradient(145deg,#222,#0b0b0b);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+    .tool b{font-size:12px}.tool span{display:block;color:#666;font-size:10px;margin-top:5px}
+    .video-card{display:grid;grid-template-columns:.72fr 1.28fr;gap:20px;padding:18px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.015));align-items:center}
+    video{width:min(100%,380px);aspect-ratio:9/16;height:auto;max-height:none;border-radius:24px;display:block;background:#000;object-fit:contain;object-position:center;box-shadow:0 25px 80px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12);margin:auto}
+    .video-copy{padding:20px}.video-copy h4{font-family:"Space Grotesk";font-size:38px;letter-spacing:-.05em;margin:12px 0}.video-copy p{color:#999;line-height:1.8}
+    .timeline{display:grid;gap:14px}.timeline-item{display:grid;grid-template-columns:150px 1fr;gap:25px;padding:22px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.025)}.timeline-item .year{color:#777;font-size:12px;font-weight:800}.timeline-item h4{font-size:18px;margin-bottom:8px}.timeline-item p{color:#999;line-height:1.65;font-size:14px}
+    .footer{padding:60px 5vw 90px;border-top:1px solid var(--line);text-align:center}.footer h3{font-family:"Space Grotesk";font-size:clamp(35px,5vw,65px);letter-spacing:-.06em}.footer p{color:#777;margin:14px auto 24px;max-width:600px;line-height:1.7}.contact-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.contact-row a{padding:10px 13px;border:1px solid var(--line);border-radius:999px;color:#bbb;font-size:12px}
+    .back{position:fixed;left:22px;bottom:22px;z-index:35;display:none}.portfolio.active~.back{display:inline-flex}
+    .hidden{display:none!important}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.show{opacity:1;transform:none}
+    .mechanical .redline{background:linear-gradient(90deg,var(--copper),transparent)}
+    .redline{height:1px;width:100%;background:linear-gradient(90deg,var(--red),transparent);margin:25px 0}
+
+    /* ===== Premium 3D motion layer ===== */
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:
+      radial-gradient(circle at 15% 20%,rgba(229,9,20,.09),transparent 25%),
+      radial-gradient(circle at 82% 72%,rgba(255,255,255,.045),transparent 23%),
+      linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+      background-size:auto,auto,70px 70px,70px 70px;mask-image:linear-gradient(to bottom,black,transparent 90%);animation:gridDrift 18s linear infinite}
+    @keyframes gridDrift{to{background-position:0 0,0 0,70px 70px,70px 70px}}
+    .topbar{box-shadow:0 10px 50px rgba(0,0,0,.22)}
+    .landing-inner{perspective:1200px}
+    .choice-grid{perspective:1400px}
+    .choice{isolation:isolate}
+    .choice:after{content:"";position:absolute;inset:1px;border-radius:31px;background:
+      linear-gradient(120deg,rgba(255,255,255,.12),transparent 24%,transparent 70%,rgba(255,255,255,.05));
+      opacity:.45;pointer-events:none}
+    .choice-icon{animation:floatIcon 4s ease-in-out infinite}
+    .choice:nth-child(2) .choice-icon{animation-delay:-1.4s}
+    @keyframes floatIcon{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(5deg)}}
+    .hero{perspective:1400px}
+    .hero-copy{transform-style:preserve-3d}
+    .hero-copy:after{content:"";position:absolute;width:240px;height:240px;left:-80px;top:20%;background:radial-gradient(circle,rgba(229,9,20,.14),transparent 65%);filter:blur(12px);z-index:-1;animation:glowMove 7s ease-in-out infinite}
+    .mechanical .hero-copy:after{background:radial-gradient(circle,rgba(224,138,60,.13),transparent 65%)}
+    @keyframes glowMove{50%{transform:translate(120px,40px) scale(1.3)}}
+    .hero-visual{transform-style:preserve-3d}
+    .hero-visual:before,.hero-visual:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.09);border-radius:50%;transform-style:preserve-3d;animation:orbit 14s linear infinite}
+    .hero-visual:before{width:430px;height:430px;transform:rotateX(67deg) rotateY(18deg);box-shadow:0 0 55px rgba(229,9,20,.07)}
+    .hero-visual:after{width:350px;height:350px;transform:rotateY(67deg) rotateZ(28deg);animation-duration:19s;animation-direction:reverse}
+    .mechanical .hero-visual:before{box-shadow:0 0 55px rgba(224,138,60,.08)}
+    @keyframes orbit{to{rotate:360deg}}
+    .orb{animation:pulse 5s ease-in-out infinite,orbSpin 16s linear infinite}
+    @keyframes orbSpin{to{transform:rotate(360deg) scale(1.03)}}
+    .portrait{transform:translateZ(45px);transition:transform .15s ease-out;will-change:transform}
+    .creative-frame{transform-style:preserve-3d;box-shadow:25px 30px 80px rgba(0,0,0,.45)}
+    .creative-frame:before{content:"";position:absolute;inset:-14px;border:1px solid rgba(229,9,20,.35);border-radius:38px;transform:translateZ(-25px) rotate(-4deg);animation:frameFloat 5s ease-in-out infinite;pointer-events:none}
+    .creative-frame:after{z-index:4}
+    @keyframes frameFloat{50%{transform:translateZ(-25px) rotate(4deg) translateY(-8px)}}
+    .creative-portrait{object-position:center center;transition:transform .5s ease,filter .5s ease}
+    .creative-frame:hover .creative-portrait{transform:scale(1.025);filter:saturate(1.08) contrast(1.03)}
+    .stats .stat{transform-style:preserve-3d;transition:transform .3s,border-color .3s,background .3s}
+    .stats .stat:hover{transform:translateY(-5px) rotateX(6deg) rotateY(-4deg);border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.05)}
+    .card,.tool,.video-card,.timeline-item{transform-style:preserve-3d}
+    .card:before,.tool:before,.timeline-item:before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.08),transparent 35%);opacity:0;transition:.35s;pointer-events:none}
+    .card:hover:before,.tool:hover:before,.timeline-item:hover:before{opacity:1}
+    .tool{position:relative;overflow:hidden}
+    .tool-logo{transition:transform .35s}
+    .tool:hover .tool-logo{transform:translateZ(18px) rotate(-6deg) scale(1.06)}
+    .video-card{box-shadow:0 35px 100px rgba(0,0,0,.42)}
+    .video-card video{transform:translateZ(18px)}
+    .cursor-glow{position:fixed;width:260px;height:260px;border-radius:50%;pointer-events:none;z-index:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(229,9,20,.12),transparent 65%);mix-blend-mode:screen;transition:opacity .3s}
+    .mechanical .cursor-glow{background:radial-gradient(circle,rgba(224,138,60,.11),transparent 65%)}
+    .magnetic{transition:transform .18s ease,box-shadow .25s}
+    .magnetic:hover{box-shadow:0 16px 50px rgba(229,9,20,.18)}
+    .mechanical .magnetic:hover{box-shadow:0 16px 50px rgba(224,138,60,.16)}
+    .section{position:relative}
+    .section:after{content:"";position:absolute;left:5vw;right:5vw;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent)}
+    @media (pointer:coarse){.cursor-glow{display:none}}
+
+    /* ===== Landing: supplied artwork as the opening backdrop ===== */
+    .landing:before{
+      content:"";position:absolute;inset:0;z-index:-1;
+      background:
+        linear-gradient(180deg,rgba(5,5,5,.5) 0%,rgba(5,5,5,.82) 55%,var(--bg) 97%),
+        radial-gradient(ellipse at 50% 28%,rgba(0,0,0,.15),rgba(0,0,0,.7) 72%),
+        url('assets/images/landing-bg.jpg');
+      background-size:cover,cover,cover;background-position:center,center,center 28%;
+    }
+    .landing-inner{position:relative;z-index:1}
+
+    /* ===== Mechanical track: blueprint + brushed-steel signature =====
+       Distinct from the social track's red/glass language: cut-corner
+       steel panels, a blueprint grid, copper rivet accents and a
+       monospace "spec sheet" type voice for labels/numbers. */
+    .mechanical{background:
+      radial-gradient(circle at 10% 10%,rgba(79,143,209,.08),transparent 32%),
+      radial-gradient(circle at 92% 85%,rgba(224,138,60,.07),transparent 34%),
+      linear-gradient(180deg,var(--bg) 0%,var(--steel) 480px,var(--bg) 100%);
+    }
+    .mechanical:before{
+      content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
+      background-image:
+        linear-gradient(rgba(79,143,209,.1) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(79,143,209,.1) 1px,transparent 1px);
+      background-size:46px 46px;
+      mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,black,transparent 78%);
+    }
+    .mechanical .hero,.mechanical .section,.mechanical .footer{position:relative;z-index:1}
+    .mechanical .eyebrow{border-color:rgba(79,143,209,.35);color:#bcd4ee}
+    .mechanical .eyebrow i{background:var(--copper);box-shadow:0 0 18px var(--copper)}
+    .mechanical .card,.mechanical .tool,.mechanical .video-card,.mechanical .timeline-item{
+      background:linear-gradient(155deg,var(--steel2),var(--steel));
+      border-color:rgba(79,143,209,.28);
+      border-radius:8px;
+      clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
+    }
+    .mechanical .card:after,.mechanical .tool:after{
+      content:"";position:absolute;top:0;right:0;width:20px;height:20px;z-index:2;
+      background:linear-gradient(135deg,transparent 50%,var(--copper) 51%);opacity:.9;pointer-events:none;
+    }
+    .mechanical .card .num,.mechanical .tool span,.mechanical .timeline-item .year{
+      font-family:"JetBrains Mono",monospace;letter-spacing:.06em;color:var(--copper);
+    }
+    .mechanical .card h4,.mechanical .tool b{font-family:"Space Grotesk"}
+    .mechanical .tag{border-color:rgba(79,143,209,.3);color:#cfe0f2;background:rgba(79,143,209,.08);border-radius:5px;font-family:"JetBrains Mono",monospace;font-size:10px}
+    .mechanical .tool-logo{border-radius:0;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(155deg,#2a3646,#151b23);border-color:rgba(79,143,209,.3);color:var(--copper2)}
+    .mechanical .redline{background:linear-gradient(90deg,var(--blueprint),var(--copper),transparent)}
+    .mechanical .section-head small{color:var(--blueprint);font-family:"JetBrains Mono",monospace}
+    .mechanical .timeline-item{border-radius:8px}
+    .blueprint-frame{position:relative;z-index:3}
+    .blueprint-frame:before{content:"";position:absolute;inset:-18px;border:1px solid rgba(79,143,209,.4);pointer-events:none}
+    .blueprint-frame:after{content:"FIG.01 — MECHANICAL ENGINEER";position:absolute;left:-16px;bottom:-34px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;color:var(--blueprint);text-transform:uppercase;white-space:nowrap}
+    .choice.mech{clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));border-color:rgba(79,143,209,.3)}
+    .choice.mech .choice-icon{border-color:rgba(79,143,209,.35);color:var(--copper2)}
+    .choice.mech small{font-family:"JetBrains Mono",monospace;color:var(--blueprint)}
+
+    @media(max-width:900px){
+      .choice-grid,.hero,.video-card{grid-template-columns:1fr}.hero{padding-top:105px}.hero-visual{min-height:470px}.portrait{max-height:500px}.creative-portrait{height:430px}.cards{grid-template-columns:1fr 1fr}.tool-grid{grid-template-columns:repeat(3,1fr)}.section{padding:75px 5vw}.section-head{display:block}.section-head p{margin-top:12px}
+    }
+    @media(max-width:600px){
+      .topbar{padding:0 18px}.brand{font-size:14px}.mode-pill button{padding:8px 9px;font-size:10px}.landing{padding-left:18px;padding-right:18px}.choice-grid{grid-template-columns:1fr}.choice{min-height:310px}.hero{padding-left:18px;padding-right:18px}.hero h2{font-size:58px}.hero-visual{min-height:420px}.stats{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.tool-grid{grid-template-columns:repeat(2,1fr)}.section{padding-left:18px;padding-right:18px}.timeline-item{grid-template-columns:1fr;gap:8px}.creative-portrait{height:330px}.video-card video{width:min(100%,340px)}
+    }
+  </style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="noise"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" onclick="showLanding();return false;">SIDDU<span>.</span></a>
+  <div class="mode-pill">
+    <button id="socialTab" class="social" onclick="openPortfolio('social')">Social Media</button>
+    <button id="mechTab" onclick="openPortfolio('mechanical')">Mechanical</button>
+  </div>
+</header>
+
+<main id="landing" class="landing">
+  <div class="landing-inner">
+    <span class="eyebrow"><i></i> One identity · two professional directions</span>
+    <h1>SHABARTHY <em>SIDDU</em></h1>
+    <p class="lead">A dual-track portfolio built to show the creative strategist and the mechanical engineer — without mixing the two professional identities.</p>
+
+    <div class="choice-grid">
+      <article class="choice" data-tilt onclick="openPortfolio('social')">
+        <div class="choice-icon">✦</div>
+        <div class="choice-content">
+          <small>Track 01</small>
+          <h2>Social Media Manager</h2>
+          <p>Digital marketing, content creation, social media management, campaign planning, reels and brand promotion.</p>
+          <div class="go">Enter creative profile <span>→</span></div>
+        </div>
+      </article>
+      <article class="choice mech" data-tilt onclick="openPortfolio('mechanical')">
+        <div class="choice-icon">⚙</div>
+        <div class="choice-content">
+          <small>Track 02</small>
+          <h2>Mechanical Engineer</h2>
+          <p>Production, manufacturing, quality, engineering drawings, AutoCAD and embedded-system project experience.</p>
+          <div class="go">Enter engineering profile <span>→</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="scroll-note">Choose how you want to see me.</div>
+  </div>
+</main>
+
+<section id="social" class="portfolio social">
+  <div class="hero">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><i></i> SOCIAL MEDIA · DIGITAL MARKETING</span>
+      <h2>I turn ideas into <span class="accent">content people notice.</span></h2>
+      <p>Digital marketing and social media professional with hands-on experience managing an institution's official digital presence, planning campaigns, creating promotional creatives, producing Instagram Reels and coordinating content execution.</p>
+      <div class="hero-actions">
+        <a class="btn red" href="assets/resumes/siddu-social-media-resume.pdf" target="_blank">View Social Resume ↗</a>
+        <a class="btn ghost" href="#social-work">Explore Work ↓</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2025–26</b><span>Digital Marketing Head</span></div>
+        <div class="stat"><b>Reels</b><span>Short-form video</span></div>
+        <div class="stat"><b>Brand</b><span>Campaign & consistency</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orb"></div>
+      <div class="creative-frame">
+        <img class="creative-portrait" src="assets/images/siddu-creative.png" alt="Shabarthy Siddu creative profile portrait">
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="social-work">
+    <div class="section-head reveal">
+      <div><small>01 / Creative profile</small><h3>Social media, but intentional.</h3></div>
+      <p>Focused on content that looks polished, communicates quickly and stays consistent with a brand's visual identity.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><span class="num">01</span><h4>Social Media Management</h4><p>Managed the official digital presence for Balaji Institute of Technology and Science, including promotional campaigns and outreach.</p><div class="tag-row"><span class="tag">Instagram</span><span class="tag">Facebook</span><span class="tag">Branding</span></div></div>
+      <div class="card reveal"><span class="num">02</span><h4>Content Creation</h4><p>Created promotional posters, banners, event creatives, Instagram Reels and short promotional videos for institutional campaigns.</p><div class="tag-row"><span class="tag">Reels</span><span class="tag">Posters</span><span class="tag">Video</span></div></div>
+      <div class="card reveal"><span class="num">03</span><h4>Campaign Planning</h4><p>Planned content calendars, supported admissions and event marketing, coordinated teams and maintained branding consistency.</p><div class="tag-row"><span class="tag">Campaigns</span><span class="tag">Lead Gen</span><span class="tag">Analytics</span></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head reveal"><div><small>02 / Tool stack</small><h3>My creative toolkit.</h3></div><p>A visual tool stack for designing, editing, researching and accelerating content workflows.</p></div>
+    <div class="tool-grid">
+      <div class="tool reveal"><div class="tool-logo">C</div><b>Canva</b><span>Design</span></div>
+      <div class="tool reveal"><div class="tool-logo">CC</div><b>CapCut</b><span>Video editing</span></div>
+      <div class="tool reveal"><div class="tool-logo">DV</div><b>DaVinci</b><span>Video editing</span></div>
+      <div class="tool reveal"><div class="tool-logo">G</div><b>Google Flow</b><span>Creative AI</span></div>
+      <div class="tool reveal"><div class="tool-logo">G</div><b>Gemini</b><span>AI workflow</span></div>
+      <div class="tool reveal"><div class="tool-logo">GPT</div><b>ChatGPT</b><span>Ideation</span></div>
+      <div class="tool reveal"><div class="tool-logo">IG</div><b>Instagram</b><span>Publishing</span></div>
+      <div class="tool reveal"><div class="tool-logo">FB</div><b>Facebook</b><span>Marketing</span></div>
+      <div class="tool reveal"><div class="tool-logo">ADS</div><b>Meta Ads</b><span>Campaigns</span></div>
+      <div class="tool reveal"><div class="tool-logo">AI</div><b>AI Tools</b><span>Productivity</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head reveal"><div><small>03 / Profile video</small><h3>Put a face to the work.</h3></div><p>The supplied profile video is integrated directly into the creative profile.</p></div>
+    <div class="video-card reveal">
+      <video src="assets/video/siddu-profile.mp4" autoplay muted loop playsinline controls></video>
+      <div class="video-copy"><span class="eyebrow">PROFILE / MOTION</span><h4>Siddu, in his own words.</h4><p>I'm Shabarthy Siddu — Social Media Marketing Manager at Balaji Institute of Technology & Science, where I plan campaigns, shoot and edit reels, and keep the institution's digital presence consistent across Instagram and Facebook. Outside the job title, I'm the person who turns a blank brief into a poster, a reel, or a full campaign calendar within a day, using Canva, CapCut and DaVinci Resolve alongside AI tools like ChatGPT and Gemini to move faster.</p><div class="redline"></div><a class="btn red" href="assets/resumes/siddu-profile.pdf" target="_blank">Open Profile PDF ↗</a></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head reveal"><div><small>04 / Experience</small><h3>Where I have worked.</h3></div></div>
+    <div class="timeline">
+      <div class="timeline-item reveal"><div class="year">JUNE 2025 — AUG 2026</div><div><h4>Social Media Marketing Manager · Balaji Group of Institutions</h4><p>Managed official digital media presence, promotional campaigns and outreach; coordinated content for major college events, placement drives and student initiatives.</p></div></div>
+      <div class="timeline-item reveal"><div class="year">EDUCATION · 2022 — 2026</div><div><h4>B.Tech · Mechanical Engineering · Balaji Institute of Technology & Science</h4><p>The engineering foundation behind the second professional track of this portfolio.</p></div></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <h3>Let's create something that stands out.</h3>
+    <p>For social media, digital marketing, content creation and brand promotion opportunities.</p>
+    <div class="contact-row">
+      <a href="mailto:siddhumech306@gmail.com">siddhumech306@gmail.com</a>
+      <a href="tel:+916303938027">+91 6303938027</a>
+      <a href="https://www.linkedin.com/in/shabarthy-siddu" target="_blank">LinkedIn ↗</a>
+      <a href="assets/resumes/siddu-social-media-resume.pdf" target="_blank">Social Resume ↗</a>
+    </div>
+  </footer>
+</section>
+
+<section id="mechanical" class="portfolio mechanical">
+  <div class="hero">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><i></i> MECHANICAL ENGINEERING · EV · MANUFACTURING</span>
+      <h2>Engineering with a <span class="accent">hands-on mindset.</span></h2>
+      <p>Mechanical Engineering graduate with exposure to production operations, manufacturing processes, assembly, quality control, engineering drawings and embedded-system projects.</p>
+      <div class="hero-actions">
+        <a class="btn red" href="assets/resumes/siddu-mechanical-resume.pdf" target="_blank">View Mechanical Resume ↗</a>
+        <a class="btn ghost" href="#mechanical-work">Explore Engineering ↓</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2022–26</b><span>B.Tech Mechanical</span></div>
+        <div class="stat"><b>AutoCAD</b><span>Engineering drawings</span></div>
+        <div class="stat"><b>ESP32</b><span>Embedded projects</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orb"></div>
+      <div class="blueprint-frame">
+        <img class="portrait" src="assets/images/siddu-formal.png" alt="Shabarthy Siddu formal portrait">
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="mechanical-work">
+    <div class="section-head reveal"><div><small>01 / Engineering profile</small><h3>Built around practical engineering.</h3></div><p>Production, manufacturing, quality and project experience presented as a focused engineering profile.</p></div>
+    <div class="cards">
+      <div class="card reveal"><span class="num">01</span><h4>Production & Manufacturing</h4><p>Knowledge areas include production operations, manufacturing processes, assembly operations, 5S methodology and basic lean manufacturing.</p><div class="tag-row"><span class="tag">Production</span><span class="tag">Assembly</span><span class="tag">5S</span></div></div>
+      <div class="card reveal"><span class="num">02</span><h4>Quality</h4><p>Focused on quality control, quality assurance, process improvement and a quality-oriented engineering mindset.</p><div class="tag-row"><span class="tag">QC</span><span class="tag">QA</span><span class="tag">Process</span></div></div>
+      <div class="card reveal"><span class="num">03</span><h4>Design & Engineering</h4><p>Skills include AutoCAD, engineering drawing reading, MS Excel and practical problem-solving for engineering environments.</p><div class="tag-row"><span class="tag">AutoCAD</span><span class="tag">Drawings</span><span class="tag">Excel</span></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head reveal"><div><small>02 / Technical project</small><h3>ESP32-CAM remote platform.</h3></div><p>A technical project demonstrating embedded systems, wireless communication, motor control and a web-based monitoring interface.</p></div>
+    <div class="cards">
+      <div class="card reveal"><span class="num">PROJECT</span><h4>Remote Operated ESP32-CAM Platform</h4><p>Designed and developed a Wi-Fi-enabled remote-operated platform using ESP32-CAM with real-time video streaming and a web interface for monitoring and control.</p><div class="tag-row"><span class="tag">ESP32-CAM</span><span class="tag">IoT</span><span class="tag">Wi-Fi</span></div></div>
+      <div class="card reveal"><span class="num">SYSTEM</span><h4>Motion & Control</h4><p>Implemented two-axis directional movement using DC motors and an L298N motor driver, demonstrating practical motor-control integration.</p><div class="tag-row"><span class="tag">DC Motors</span><span class="tag">L298N</span><span class="tag">Control</span></div></div>
+      <div class="card reveal"><span class="num">ROLE</span><h4>Team Co-Lead</h4><p>Worked as team co-lead while combining embedded systems, motor control, computer vision interface and IoT concepts into a compact project.</p><div class="tag-row"><span class="tag">Leadership</span><span class="tag">Embedded</span><span class="tag">Problem Solving</span></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head reveal"><div><small>03 / Core skills</small><h3>Engineering toolkit.</h3></div></div>
+    <div class="tool-grid">
+      <div class="tool reveal"><div class="tool-logo">CAD</div><b>AutoCAD</b><span>Design</span></div>
+      <div class="tool reveal"><div class="tool-logo">QC</div><b>Quality Control</b><span>Inspection</span></div>
+      <div class="tool reveal"><div class="tool-logo">QA</div><b>Quality Assurance</b><span>Standards</span></div>
+      <div class="tool reveal"><div class="tool-logo">MFG</div><b>Manufacturing</b><span>Processes</span></div>
+      <div class="tool reveal"><div class="tool-logo">5S</div><b>5S</b><span>Workplace</span></div>
+      <div class="tool reveal"><div class="tool-logo">L</div><b>Lean</b><span>Basic</span></div>
+      <div class="tool reveal"><div class="tool-logo">EX</div><b>MS Excel</b><span>Analysis</span></div>
+      <div class="tool reveal"><div class="tool-logo">ED</div><b>Engineering Drawings</b><span>Reading</span></div>
+      <div class="tool reveal"><div class="tool-logo">IoT</div><b>IoT</b><span>Embedded</span></div>
+      <div class="tool reveal"><div class="tool-logo">EV</div><b>EV Interest</b><span>Industry</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head reveal"><div><small>04 / Education</small><h3>The engineering foundation.</h3></div></div>
+    <div class="timeline">
+      <div class="timeline-item reveal"><div class="year">JUL 2022 — MAY 2026</div><div><h4>Bachelor of Technology · Mechanical Engineering</h4><p>Balaji Institute of Technology & Science, Narsampet.</p></div></div>
+      <div class="timeline-item reveal"><div class="year">2019 — 2021</div><div><h4>Intermediate · MPC</h4><p>Balaji Junior College.</p></div></div>
+      <div class="timeline-item reveal"><div class="year">2018 — 2019</div><div><h4>Secondary Education</h4><p>Daffodils High School.</p></div></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <h3>Let's build something useful.</h3>
+    <p>Open to opportunities in mechanical engineering, production, manufacturing, assembly, quality, EV industry and technical roles.</p>
+    <div class="contact-row">
+      <a href="mailto:siddhumech306@gmail.com">siddhumech306@gmail.com</a>
+      <a href="tel:+916303938027">+91 6303938027</a>
+      <a href="https://www.linkedin.com/in/shabarthy-siddu" target="_blank">LinkedIn ↗</a>
+      <a href="assets/resumes/siddu-mechanical-resume.pdf" target="_blank">Mechanical Resume ↗</a>
+    </div>
+  </footer>
+</section>
+
+<a class="btn ghost back" href="#" onclick="showLanding();return false;">← Choose another profile</a>
+
+<script>
+  const landing = document.getElementById('landing');
+  const social = document.getElementById('social');
+  const mechanical = document.getElementById('mechanical');
+  const socialTab = document.getElementById('socialTab');
+  const mechTab = document.getElementById('mechTab');
+
+  function openPortfolio(type){
+    landing.style.display='none';
+    social.classList.remove('active');
+    mechanical.classList.remove('active');
+    socialTab.classList.remove('active');
+    mechTab.classList.remove('active');
+    if(type==='social'){
+      social.classList.add('active');
+      socialTab.classList.add('active');
+      document.body.dataset.mode='social';
+    }else{
+      mechanical.classList.add('active');
+      mechTab.classList.add('active');
+      document.body.dataset.mode='mechanical';
+    }
+    window.scrollTo({top:0,behavior:'instant'});
+    setTimeout(initReveal,60);
+    history.replaceState(null,'', '#'+type);
+  }
+  function showLanding(){
+    landing.style.display='grid';
+    social.classList.remove('active');
+    mechanical.classList.remove('active');
+    socialTab.classList.remove('active');
+    mechTab.classList.remove('active');
+    document.body.dataset.mode='';
+    window.scrollTo({top:0,behavior:'smooth'});
+    history.replaceState(null,'', location.pathname);
+  }
+  function initReveal(){
+    const items=document.querySelectorAll('.portfolio.active .reveal');
+    const io=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})
+    },{threshold:.12});
+    items.forEach(i=>io.observe(i));
+  }
+  window.addEventListener('load',()=>{
+    if(location.hash==='#social') openPortfolio('social');
+    else if(location.hash==='#mechanical') openPortfolio('mechanical');
+    else initReveal();
+  });
+
+  document.querySelectorAll('[data-tilt]').forEach(card=>{
+    card.addEventListener('pointermove',e=>{
+      const r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) translateY(-7px)`;
+    });
+    card.addEventListener('pointerleave',()=>card.style.transform='');
+  });
+
+  const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+  let pts=[];
+  function resize(){canvas.width=innerWidth;canvas.height=innerHeight;pts=Array.from({length:Math.min(90,Math.floor(innerWidth/14))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.3}))}
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const accent=document.body.dataset.mode==='mechanical'?'224,138,60':'229,9,20';
+    pts.forEach((p,i)=>{
+      p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>innerWidth)p.vx*=-1;if(p.y<0||p.y>innerHeight)p.vy*=-1;
+      ctx.beginPath();ctx.fillStyle=`rgba(${accent},.45)`;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+      for(let j=i+1;j<pts.length;j++){let q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);if(d<120){ctx.strokeStyle=`rgba(${accent},${(1-d/120)*.07})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+    });requestAnimationFrame(draw)
+  }
+  addEventListener('resize',resize);resize();draw();
+
+  // Premium cursor glow + touch/mouse parallax.
+  const glow = document.createElement('div');
+  glow.className = 'cursor-glow';
+  document.body.appendChild(glow);
+  let targetX = innerWidth/2, targetY = innerHeight/2, glowX = targetX, glowY = targetY;
+  addEventListener('pointermove', e => {
+    targetX=e.clientX; targetY=e.clientY;
+    document.querySelectorAll('.magnetic').forEach(el=>{
+      const r=el.getBoundingClientRect();
+      const dx=(e.clientX-(r.left+r.width/2))/r.width;
+      const dy=(e.clientY-(r.top+r.height/2))/r.height;
+      if(Math.hypot(dx,dy)<.75) el.style.transform=`translate(${dx*7}px,${dy*7}px)`;
+      else el.style.transform='';
+    });
+    const active=document.querySelector('.portfolio.active .hero-visual');
+    if(active){
+      const r=active.getBoundingClientRect();
+      const px=(e.clientX-(r.left+r.width/2))/r.width;
+      const py=(e.clientY-(r.top+r.height/2))/r.height;
+      const portrait=active.querySelector('.portrait');
+      if(portrait) portrait.style.transform=`translateZ(45px) translate(${px*16}px,${py*12}px) rotateY(${px*3}deg) rotateX(${-py*2}deg)`;
+      const creative=active.querySelector('.creative-frame');
+      if(creative) creative.style.transform=`rotate(${2+px*2}deg) translate(${px*10}px,${py*8}px)`;
+    }
+  });
+  function glowLoop(){
+    glowX += (targetX-glowX)*.12; glowY += (targetY-glowY)*.12;
+    glow.style.left=glowX+'px'; glow.style.top=glowY+'px';
+    requestAnimationFrame(glowLoop);
+  }
+  glowLoop();
+
+  // Give buttons and cards a subtle magnetic touch response.
+  document.querySelectorAll('.btn,.choice,.tool,.card,.stat').forEach(el=>el.classList.add('magnetic'));
+
+  // Lightweight device-motion response for supported phones/tablets.
+  if(window.DeviceOrientationEvent){
+    addEventListener('deviceorientation', e=>{
+      const active=document.querySelector('.portfolio.active .hero-visual');
+      if(!active) return;
+      const portrait=active.querySelector('.portrait');
+      if(portrait && e.gamma!=null && e.beta!=null){
+        const gx=Math.max(-12,Math.min(12,e.gamma))/2;
+        const gy=Math.max(-12,Math.min(12,e.beta-45))/3;
+        portrait.style.transform=`translateZ(45px) translate(${gx}px,${gy}px) rotateY(${gx/2}deg) rotateX(${-gy/2}deg)`;
+      }
+    }, {passive:true});
+  }
+
+</script>
+</body>
+</html>
